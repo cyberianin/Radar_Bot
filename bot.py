@@ -1,6 +1,7 @@
 import asyncio
 import os
 import logging
+import re
 from dotenv import load_dotenv
 
 
@@ -78,15 +79,18 @@ async def check_ping(host: str) -> tuple[bool, str]:
         ping_ms = "N/A"
         if is_alive:
             output = stdout.decode('utf-8', errors='ignore')
-            if "min/avg/max" in output:
-                try:
-                    ping_ms = output.split("=")[1].split("/")[1]
-                except IndexError:
-                    pass
+            match = re.search(r"(?:min/avg/max(?:/[a-z]+)?|round-trip min/avg/max(?:/[a-z]+)?)\s*=\s*([\d.]+)/([\d.]+)/", output)
+            if match:
+                ping_ms = match.group(2)
         return is_alive, ping_ms
     except Exception as e:
         logging.error(f"Ping execution error for {host}: {e}")
         return False, "N/A"
+
+
+async def check_all_targets() -> list[tuple[str, bool, str]]:
+    checks = await asyncio.gather(*(check_ping(target) for target in TARGETS))
+    return [(target, is_alive, ping_ms) for target, (is_alive, ping_ms) in zip(TARGETS, checks)]
 
 
 async def ping_monitor(bot_tg, client_dc):
@@ -94,8 +98,7 @@ async def ping_monitor(bot_tg, client_dc):
     logging.info(L["log_started"].format(count=len(TARGETS)))
 
     while True:
-        for target in TARGETS:
-            is_alive, _ = await check_ping(target)
+        for target, is_alive, _ in await check_all_targets():
             was_online = server_states[target]
 
             if not is_alive and was_online:
@@ -165,8 +168,7 @@ if TG_TOKEN:
         if message.from_user.id not in TG_ADMIN_IDS: return
         msg = await message.answer(L["checking"], parse_mode=ParseMode.HTML)
         results = []
-        for target in TARGETS:
-            is_alive, ping_ms = await check_ping(target)
+        for target, is_alive, ping_ms in await check_all_targets():
             results.append(L["tg_res_up"].format(target=target, ping=ping_ms) if is_alive else L["tg_res_down"].format(
                 target=target))
         await msg.edit_text(L["tg_results"].format(results="\n".join(results)), parse_mode=ParseMode.HTML)
@@ -198,8 +200,7 @@ if DC_TOKEN:
         elif message.content == L["cmd_check"]:
             msg = await message.channel.send(L["checking"])
             results = []
-            for target in TARGETS:
-                is_alive, ping_ms = await check_ping(target)
+            for target, is_alive, ping_ms in await check_all_targets():
                 results.append(
                     L["dc_res_up"].format(target=target, ping=ping_ms) if is_alive else L["dc_res_down"].format(
                         target=target))
