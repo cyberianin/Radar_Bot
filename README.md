@@ -2,7 +2,11 @@
 
 [Русский](#русский) | [English](#english)
 
-Репозиторий: [cyberianin0-0/Radar_Bot](https://github.com/cyberianin0-0/Radar_Bot)
+Репозиторий: [cyberianin/Radar_Bot](https://github.com/cyberianin/Radar_Bot)
+
+Docker runtime / Среда Docker: **Python 3.11** (`Dockerfile`).
+
+Maintainer: [cyberianin](https://github.com/cyberianin).
 
 ---
 
@@ -13,7 +17,7 @@
 Главная идея проекта: держать мониторинг **на отдельном сервере**, который не зависит от основного. Тогда, если основной сервер упадет, радар останется живым и сможет сообщить о проблеме.
 
 Проект отлично подходит для работы в связке со **Smotritel**:
-[cyberianin0-0/smotritel](https://github.com/cyberianin0-0/smotritel)
+[cyberianin/smotritel](https://github.com/cyberianin/smotritel)
 
 ### Возможности
 
@@ -44,7 +48,7 @@ Smotritel или другой основной сервис
 
 Например:
 
-- основной сервер: на нем работает сайт, API, бот или [Smotritel](https://github.com/cyberianin0-0/smotritel);
+- основной сервер: на нем работает сайт, API, бот или [Smotritel](https://github.com/cyberianin/smotritel);
 - отдельный сервер: на нем запущен Radar Bot;
 - Radar Bot пингует основной сервер и отправляет тревогу, если он пропал из сети.
 
@@ -63,7 +67,7 @@ Smotritel или другой основной сервис
 1. Склонируйте репозиторий:
 
 ```bash
-git clone git@github.com:cyberianin0-0/Radar_Bot.git
+git clone git@github.com:cyberianin/Radar_Bot.git
 cd Radar_Bot
 ```
 
@@ -205,7 +209,7 @@ docker compose up -d --build
 The recommended setup is to run this bot on a **separate server**, independent from the main server you monitor. If the main server fails, the radar stays online and can still notify you.
 
 It works especially well together with **Smotritel**:
-[cyberianin0-0/smotritel](https://github.com/cyberianin0-0/smotritel)
+[cyberianin/smotritel](https://github.com/cyberianin/smotritel)
 
 ### Features
 
@@ -236,7 +240,7 @@ Smotritel or another main service
 
 Example:
 
-- main server: runs your website, API, bot, or [Smotritel](https://github.com/cyberianin0-0/smotritel);
+- main server: runs your website, API, bot, or [Smotritel](https://github.com/cyberianin/smotritel);
 - separate server: runs Radar Bot;
 - Radar Bot pings the main server and sends an alert when it becomes unreachable.
 
@@ -255,7 +259,7 @@ Install these on your server:
 1. Clone the repository:
 
 ```bash
-git clone git@github.com:cyberianin0-0/Radar_Bot.git
+git clone git@github.com:cyberianin/Radar_Bot.git
 cd Radar_Bot
 ```
 
